@@ -33,7 +33,7 @@ picker.addEventListener('change', () => show(Number(picker.value))); full.addEve
 document.addEventListener('fullscreenchange', () => { full.textContent = document.fullscreenElement ? 'Sair da tela cheia' : 'Tela cheia'; });
 window.addEventListener('hashchange', () => show(fromHash()));
 document.addEventListener('keydown', (event) => {
-  if (event.altKey || event.ctrlKey || event.metaKey || ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || document.activeElement.isContentEditable || ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
   if (event.key === ' ' && ['BUTTON', 'A'].includes(document.activeElement.tagName)) return;
   const actions = { ArrowRight: () => show(index + 1), PageDown: () => show(index + 1), ' ': () => show(index + 1), ArrowLeft: () => show(index - 1), PageUp: () => show(index - 1), Home: () => show(1), End: () => show(titles.length), f: toggleFullscreen, F: toggleFullscreen };
   if (actions[event.key]) { event.preventDefault(); actions[event.key](); }
